@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación - Balatro</title>
+
+  <link href="https://fonts.cdnfonts.com/css/pixeloid-sans" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+  <div id="control-musica">
+    <button id="btn-musica" onclick="toggleMusica()">▶️</button>
+    <input type="range" id="volumen" min="0" max="1" step="0.01" value="1">
+  </div>
+
+
+
+
+  <audio id="musica" src="musica/musica.mp3" loop></audio>
+
+  <div class="content">
+      <img src="images/logo.png" alt="Balatro Logo" class="logo">
+      <h1>¡Te invito a mi fiesta!</h1>
+
+      <div class="balatro-buttons">
+        <button class="btn-balatro jugar" onclick="transicionar()">Jugar</button>
+        <button class="btn-balatro descartar" onclick="transicionar2()">Fold</button>
+      </div>
+  </div>
+
+
+  <audio id="sonidoClick" src="musica/multhit1.ogg"></audio>
+  <audio id="sonidoClick2" src="musica/cancel.ogg"></audio>
+
+  <script>
+    function transicionar() {
+      document.getElementById("sonidoClick").play();
+      setTimeout(() => { window.location.href = "pagina2.html"; }, 600);
+    }
+
+    function transicionar0() {
+      document.getElementById("sonidoClick").play();
+      setTimeout(() => { window.location.href = "pagina2.html"; }, 600);
+    }
+
+    function transicionar2() {
+      document.getElementById("sonidoClick2").play();
+    }
+  </script>
+
+  <script src="musica.js"></script>
+
+</body>
+</html>

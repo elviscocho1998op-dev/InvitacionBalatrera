@@ -1,0 +1,207 @@
+@import url('https://fonts.cdnfonts.com/css/pixeloid-sans');
+
+
+* {
+  font-family: 'Pixeloid Sans', sans-serif !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url('images/fondo.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+
+  #bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+  }
+  
+
+  .btn-regresar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 30px;
+    background: #ff5555;
+    border: none;
+    color: white;
+    font-size: 22px;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0px 4px 0px rgba(0,0,0,0.5);
+    z-index: 1000;
+  }
+  
+  .btn-regresar:active {
+    transform: translateY(3px);
+    box-shadow: 0px 1px 0px rgba(0,0,0,0.5);
+  }
+  
+
+  .contenedor-cartas {
+    margin-top: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+  }
+  
+
+  .fila-cartas {
+    display: flex;
+    gap: 40px;
+  }
+
+  .carta {
+    width: 150px;
+    height: 200px;
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.4);
+    animation: flotar 3s ease-in-out infinite alternate;
+    cursor: pointer;
+  }
+  
+  .carta img {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+  }
+  
+
+  @keyframes flotar {
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px); }
+  }
+
+  .mensaje {
+    margin-top: 80px;
+    text-align: center;
+    font-size: 60px;
+    color: white;
+    text-shadow: 4px 4px 0px black;
+  }
+  /* ---------------------------------------------
+      RESPONSIVE — ESPECIAL IPHONE X (375px)
+---------------------------------------------- */
+@media (max-width: 430px) {
+
+  body {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .btn-regresar {
+    top: 15px;
+    right: 15px;
+    padding: 10px 22px;
+    font-size: 18px;
+  }
+
+  .contenedor-cartas {
+    margin-top: 100px;
+    gap: 30px;
+    width: 100%;
+    align-items: center;
+  }
+
+  .fila-cartas {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .carta {
+    width: 95px;
+    height: 135px;
+    padding: 6px;
+    border-radius: 12px;
+  }
+
+  .carta img {
+    border-radius: 10px;
+  }
+
+  .mensaje {
+    font-size: 32px;
+    margin-top: 40px;
+    padding: 0 15px;
+  }
+}
+
+
+/* ---------------------------------------------
+      RESPONSIVE — CORRECCIÓN DE DESBORDE
+---------------------------------------------- */
+@media (max-width: 430px) {
+
+  body {
+      /* Permite scroll vertical y evita scroll horizontal */
+      overflow-y: auto;
+      overflow-x: hidden;
+  }
+
+  .btn-regresar {
+      top: 15px;
+      right: 15px;
+      padding: 10px 22px;
+      font-size: 18px;
+  }
+
+  .contenedor-cartas {
+      margin-top: 80px; /* Reducimos el margen superior para más espacio */
+      gap: 20px; /* Reducimos el espacio entre filas */
+      width: 100%;
+      /* Usar padding horizontal para asegurar que el contenido no toque los bordes */
+      padding: 0 5px; /* Pequeño padding a los lados */
+      box-sizing: border-box; /* Asegura que el padding no cause desborde */
+  }
+
+  .fila-cartas {
+      /* Distribuimos el espacio de forma uniforme entre las cartas */
+      /* En lugar de 'gap: 10px', usamos flexbox para la distribución */
+      justify-content: space-evenly; /* Distribuye el espacio entre los elementos */
+      flex-wrap: wrap;
+      width: 100%;
+      gap: 5px; /* Mantenemos un pequeño gap para el espaciado si hay más de 5 */
+  }
+
+  .carta {
+      /* Reducimos el tamaño para que quepan 5 en una fila estrecha */
+      /* Calculamos el ancho: (100% - espaciado_total) / 5 */
+      /* Por ejemplo, 100% / 5 = 20%, ajustamos un poco menos por el padding y el gap */
+      width: 18%; /* Permite que 5 cartas (18% * 5 = 90%) y los gaps quepan */
+      max-width: 70px; /* Limitamos el tamaño máximo para asegurar que quepan 5 cartas */
+      height: auto; /* Dejamos que la altura se ajuste automáticamente */
+      aspect-ratio: 0.75; /* Mantiene la proporción de una carta (150/200 = 0.75) */
+      padding: 4px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.4); /* Reducimos la sombra */
+  }
+
+  .carta img {
+      border-radius: 6px;
+  }
+
+  .mensaje {
+      font-size: 32px;
+      margin-top: 40px;
+      padding: 0 15px;
+  }
+}
